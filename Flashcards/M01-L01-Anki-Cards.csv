@@ -1,0 +1,9 @@
+What is the basic loop of autoregressive text generation?,"Predict next-token scores, select a token, append it to the context, and repeat.",AIEngineering M01 M01-L01 LLM
+Do model weights normally change while generating a response?,"No. During inference, learned weights normally stay fixed while the token context grows.",AIEngineering M01 M01-L01 Inference
+Why can temperature zero still produce an incorrect answer?,It controls token selection and does not verify facts or supply missing evidence.,AIEngineering M01 M01-L01 Decoding
+Why can two texts with the same word count have different token counts?,"A tokenizer may split words, identifiers, punctuation and whitespace differently.",AIEngineering M01 M01-L01 Tokenization
+"With a combined 8,000-token limit and 6,500 input tokens, how much output capacity remains if there is no other overhead or limit?","1,500 tokens.",AIEngineering M01 M01-L01 Context
+"At the same per-token input rate, what generally happens to cost as input token count increases?","Input cost generally increases, subject to applicable pricing and caching.",AIEngineering M01 M01-L01 Cost
+"In basic vector retrieval, what does the embedding model do?",It converts text into a vector representation.,AIEngineering M01 M01-L01 Retrieval
+Which component compares a query vector with stored passage vectors and selects top-k candidates?,The vector search component or retriever.,AIEngineering M01 M01-L01 Retrieval
+What does the LLM do after relevant passages are retrieved?,It generates an answer using the question and supplied passages; correctness still needs verification.,AIEngineering M01 M01-L01 RAG
