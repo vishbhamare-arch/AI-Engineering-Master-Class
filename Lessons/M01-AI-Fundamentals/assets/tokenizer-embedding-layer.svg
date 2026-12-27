@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="t d">
+<title id="t">Tokenizer and embedding layer</title>
+<desc id="d">Text is tokenized into IDs. The embedding layer looks up learned vectors. Model layers process those vectors.</desc>
+<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="898" height="298" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="24" y="35" font-size="22" font-weight="700" fill="#0f172a">From text to learned representations</text>
+<text x="24" y="57" font-size="13" fill="#475569">A simplified text embedding pipeline</text>
+<g stroke="#64748b" stroke-width="2" marker-end="url(#arr)"><path d="M201 145 H242"/><path d="M415 145 H456"/><path d="M637 145 H678"/></g>
+<rect x="24" y="82" width="177" height="126" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+<text x="38" y="105" font-size="11" font-weight="700" fill="#075985">01 · TEXT</text>
+<text x="38" y="139" font-size="18" font-weight="700" fill="#0c4a6e">Hello world</text>
+<text x="38" y="165" font-size="13" fill="#0c4a6e">Input string</text>
+<rect x="243" y="82" width="172" height="126" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+<text x="257" y="105" font-size="11" font-weight="700" fill="#5b21b6">02 · TOKENIZER</text>
+<text x="257" y="139" font-size="18" font-weight="700" fill="#4c1d95">[101, 204]</text>
+<text x="257" y="165" font-size="13" fill="#4c1d95">Vocabulary IDs</text>
+<rect x="457" y="82" width="180" height="126" rx="10" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="471" y="105" font-size="11" font-weight="700" fill="#115e59">03 · EMBEDDING LAYER</text>
+<text x="471" y="139" font-size="17" font-weight="700" fill="#134e4a">Vector lookup</text>
+<text x="471" y="165" font-size="13" fill="#134e4a">One vector per ID</text>
+<rect x="679" y="82" width="197" height="126" rx="10" fill="#fef3c7" stroke="#b45309"/>
+<text x="693" y="105" font-size="11" font-weight="700" fill="#92400e">04 · MODEL LAYERS</text>
+<text x="693" y="139" font-size="17" font-weight="700" fill="#78350f">Contextualize</text>
+<text x="693" y="165" font-size="13" fill="#78350f">Process token vectors</text>
+<text x="24" y="245" font-size="14" fill="#334155">The tokenizer assigns IDs. The embedding layer looks up learned vectors.</text>
+<text x="24" y="270" font-size="12" fill="#475569">IDs are illustrative. A text embedding model may pool token representations into a document vector.</text>
+</g></svg>

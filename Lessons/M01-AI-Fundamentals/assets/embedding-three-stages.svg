@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 510" role="img" aria-labelledby="title desc">
+<title id="title">Three stages of a text embedding model</title>
+<desc id="desc">Token IDs become initial vectors in an embedding layer. Transformer layers contextualize the vectors using surrounding tokens. Pooling combines token vectors into a single text vector.</desc>
+<rect x="1" y="1" width="898" height="508" rx="18" fill="#f8fafc" stroke="#cbd5e1"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="39" font-size="23" font-weight="700" fill="#0f172a">How a text embedding is built</text>
+<text x="28" y="63" font-size="14" fill="#475569">Example input · “I deposited money at the bank.”</text>
+<g fill="#64748b">
+<path d="M153 206 H181 V202 L191 207 L181 212 V208 H153 Z"/>
+<path d="M436 206 H462 V202 L472 207 L462 212 V208 H436 Z"/>
+<path d="M713 206 H739 V202 L749 207 L739 212 V208 H713 Z"/>
+</g>
+<rect x="24" y="100" width="129" height="214" rx="12" fill="#e0f2fe" stroke="#0284c7"/>
+<text x="36" y="125" font-size="11" font-weight="700" fill="#075985">INPUT</text>
+<text x="36" y="155" font-size="15" font-weight="700" fill="#0c4a6e">Token IDs</text>
+<g font-size="14" fill="#0c4a6e"><text x="36" y="189">42</text><text x="36" y="213">81</text><text x="36" y="237">…</text></g>
+<text x="36" y="290" font-size="11" fill="#075985">Illustrative IDs</text>
+<rect x="192" y="100" width="244" height="214" rx="12" fill="#ede9fe" stroke="#7c3aed"/>
+<text x="208" y="125" font-size="12" font-weight="700" fill="#5b21b6">01 · EMBEDDING LAYER</text>
+<text x="208" y="155" font-size="18" font-weight="700" fill="#4c1d95">Look up vectors</text>
+<g fill="#c4b5fd"><rect x="208" y="175" width="32" height="12" rx="3"/><rect x="246" y="175" width="45" height="12" rx="3"/><rect x="297" y="175" width="23" height="12" rx="3"/><rect x="326" y="175" width="49" height="12" rx="3"/>
+<rect x="208" y="195" width="48" height="12" rx="3"/><rect x="262" y="195" width="27" height="12" rx="3"/><rect x="295" y="195" width="43" height="12" rx="3"/><rect x="344" y="195" width="31" height="12" rx="3"/></g>
+<text x="208" y="244" font-size="14" fill="#4c1d95">One initial learned vector</text>
+<text x="208" y="264" font-size="14" fill="#4c1d95">per token ID</text>
+<rect x="473" y="100" width="240" height="214" rx="12" fill="#ccfbf1" stroke="#0f766e"/>
+<text x="489" y="125" font-size="12" font-weight="700" fill="#115e59">02 · TRANSFORMER LAYERS</text>
+<text x="489" y="155" font-size="18" font-weight="700" fill="#134e4a">Use context</text>
+<g fill="#5eead4"><rect x="489" y="175" width="48" height="12" rx="3"/><rect x="543" y="175" width="27" height="12" rx="3"/><rect x="576" y="175" width="43" height="12" rx="3"/><rect x="625" y="175" width="43" height="12" rx="3"/>
+<rect x="489" y="195" width="24" height="12" rx="3"/><rect x="519" y="195" width="51" height="12" rx="3"/><rect x="576" y="195" width="31" height="12" rx="3"/><rect x="613" y="195" width="55" height="12" rx="3"/></g>
+<text x="489" y="244" font-size="14" fill="#134e4a">Attention and other layers</text>
+<text x="489" y="264" font-size="14" fill="#134e4a">contextualize each token</text>
+<rect x="750" y="100" width="126" height="214" rx="12" fill="#fef3c7" stroke="#b45309"/>
+<text x="761" y="125" font-size="11" font-weight="700" fill="#92400e">03 · POOLING</text>
+<text x="761" y="155" font-size="15" font-weight="700" fill="#78350f">Combine</text>
+<g fill="#fbbf24"><rect x="761" y="181" width="21" height="12" rx="3"/><rect x="786" y="181" width="28" height="12" rx="3"/><rect x="818" y="181" width="19" height="12" rx="3"/><rect x="841" y="181" width="23" height="12" rx="3"/></g>
+<text x="761" y="224" font-size="13" fill="#78350f">One text</text><text x="761" y="242" font-size="13" fill="#78350f">vector</text>
+<rect x="24" y="340" width="852" height="142" rx="12" fill="#fff" stroke="#cbd5e1"/>
+<text x="42" y="368" font-size="16" font-weight="700" fill="#0f172a">Mental model</text>
+<text x="42" y="394" font-size="14" fill="#334155">Lookup gives each token a starting vector. Transformer layers incorporate surrounding information.</text>
+<text x="42" y="417" font-size="14" fill="#334155">Pooling summarizes token representations into a vector for the whole text.</text>
+<text x="42" y="454" font-size="12" fill="#475569">Simplified architecture · Vector shapes are illustrative · Pooling methods vary by model.</text>
+</g></svg>

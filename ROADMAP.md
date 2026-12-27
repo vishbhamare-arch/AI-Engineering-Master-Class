@@ -26,8 +26,8 @@ M06 Evaluation applies throughout
 
 ## M01 lesson sequence
 
-1. M01-L01 How Large Language Models Actually Work (in progress)
-2. M01-L02 Tokenization and context windows
+1. M01-L01 How Large Language Models Actually Work (completed)
+2. M01-L02 Tokenization and context windows (completed)
 3. M01-L03 Attention and transformers
 4. M01-L04 Embeddings and vector search
 5. M01-L05 Prompting and decoding

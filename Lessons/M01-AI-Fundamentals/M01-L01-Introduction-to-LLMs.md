@@ -1,5 +1,75 @@
 # M01-L01 — How Large Language Models Actually Work
 
+Status: completed. This guide covers the introductory text-generation loop, factual grounding and basic retrieval. Prerequisite: familiarity with text and basic software concepts.
+
+## Learning objectives
+
+- Describe next-token prediction and distinguish inference from training.
+- Explain why decoding settings do not guarantee factual accuracy.
+- Budget a simple context window and explain the role of retrieval.
+
+## Intuition
+
+Think of a writing assistant continuing a sentence one small unit at a time. At each step a trained autoregressive model scores possible next tokens using the available prefix. A decoding method chooses one, which becomes part of the prefix for the next step. The model can stop at an end token or a configured limit. A token can be a word, a word part or punctuation.
+
+![Prediction and feedback loop](assets/llm-generation-loop.png)
+
+## Technical explanation
+
+During training, the model adjusts its parameters to improve predictions on training examples. During ordinary inference, those parameters remain fixed. The input and generated tokens form a changing context. The model computes scores, often called logits, which can be converted into probabilities. Decoding chooses a token using those scores.
+
+Temperature changes the distribution used for sampling. Top-k and top-p restrict candidate tokens by rank or cumulative probability. Temperature zero often corresponds to greedy selection, subject to the serving implementation. None of these methods checks the truth of a claim.
+
+## Worked example
+
+Given “The capital of France is”, a model may select a token representing “Paris”. The next prediction uses the updated prefix “The capital of France is Paris”. The model does not load a list of all capitals into its context. Learned parameters influence the prediction.
+
+Suppose a model is asked for the price of a product absent from its context and learned knowledge. A plausible number can be wrong even with greedy decoding. An application can retrieve a current price from an authorized product database and show the source.
+
+## Context and retrieval
+
+A simplified combined limit of 8,000 tokens with 6,500 input tokens leaves 1,500 for output, provided there is no tighter output cap or other overhead. Token counts can differ for equal word counts because tokenizers split text differently.
+
+For a long contract, an application can split it into passages, embed them and index their vectors with source references. Embed the question, then use vector search to select candidate passages. The LLM receives the question and selected text to generate an answer. Retrieval can miss the relevant clause, so check the source and measure retrieval quality.
+
+## Practical exercise
+
+Run this dependency-free Python example with Python 3. It models a budget calculation, not a tokenizer.
+
+~~~python
+def output_budget(context_limit, input_tokens, output_limit):
+    return max(0, min(context_limit - input_tokens, output_limit))
+
+print(output_budget(8000, 6500, 2000))
+~~~
+
+Expected output is 1500. Try increasing the input to 7,500 and predict the result first. Real services may count system messages and other overhead and may reject an oversized input.
+
+## Production considerations
+
+Use deterministic database lookups for exact current values when possible. For generated answers, supply relevant evidence, cite sources and evaluate factual accuracy on representative questions. Track input/output tokens, latency and cost. Restrict retrieval to documents the user is authorized to access.
+
+## Common mistakes and trade-offs
+
+- Fluent text can be false. Lower temperature reduces sampling variability and does not establish truth.
+- Retrieved passages are candidates and can be irrelevant or incomplete. Exact keyword lookup can help for identifiers or clauses.
+- Larger context budgets allow more input but may increase cost and latency. Select relevant information before sending it.
+
+## Interview practice
+
+- What changes between training and inference?
+- Why can a model be confidently wrong at temperature zero?
+- Where does top-k passage selection happen in a basic retrieval pipeline?
+
+## Revision summary
+
+Remember the generation loop as predict, select, append and repeat. The model's weights influence predictions while context grows. Retrieval supplies external evidence, and the application must still verify answers.
+
+<details>
+<summary>Original lesson and assessment record</summary>
+
+# M01-L01 — How Large Language Models Actually Work
+
 Status: completed. Prerequisites: basic familiarity with text and software; prior knowledge to be assessed.
 
 ## Objective
@@ -134,3 +204,5 @@ Check: If the embedding model has produced a query vector, what component compar
 The learner correctly identified vector search as the component that compares the query vector with stored vectors and selects passages. Concept checks for this introductory lesson are demonstrated. Continue with tokenization and context windows in M01-L02.
 
 Anki cards: [M01-L01-Anki-Cards.csv](../../Flashcards/M01-L01-Anki-Cards.csv). Import as Basic with columns mapped to Front, Back and Tags.
+
+</details>
